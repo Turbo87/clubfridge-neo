@@ -409,7 +409,7 @@ impl RunningClubFridge {
             Message::Pay => {
                 info!("Processing sale");
                 let pool = self.pool.clone();
-                let date = jiff::Zoned::now().date();
+                let date = jiff::ZonedDateTime::now().date();
 
                 let sales = mem::take(&mut self.sales)
                     .into_iter()
