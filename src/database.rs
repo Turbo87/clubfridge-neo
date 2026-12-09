@@ -317,7 +317,7 @@ impl Article {
     /// This may return `None` if the current date is not covered by
     /// any date range.
     pub fn current_price(&self) -> Option<Decimal> {
-        self.price_for_date(&jiff::Zoned::now().date())
+        self.price_for_date(&jiff::ZonedDateTime::now().date())
     }
 
     /// Get the price of the article for a specific date.
