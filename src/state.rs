@@ -253,12 +253,15 @@ impl ClubFridge {
             }
 
             Message::SelfUpdateResult(result) => match result {
-                Ok(self_update::Status::Updated(version)) => {
+                Ok(self_update::VersionStatus::Updated(version)) => {
                     info!("App has been updated to version {version}");
                     self.global_state.self_updated = Some(version);
                 }
-                Ok(self_update::Status::UpToDate(_)) => {
+                Ok(self_update::VersionStatus::UpToDate(_)) => {
                     info!("App is already up-to-date");
+                }
+                Ok(status) => {
+                    warn!("Unexpected self-update status: {status:?}");
                 }
                 Err(err) => {
                     warn!("Failed to check for updates: {err}");
@@ -298,7 +301,7 @@ fn is_repeated_control_shortcut(repeat: bool, modifiers: Modifiers) -> bool {
     repeat && modifiers.control()
 }
 
-async fn self_update(self_updated: Option<String>) -> anyhow::Result<self_update::Status> {
+async fn self_update(self_updated: Option<String>) -> anyhow::Result<self_update::VersionStatus> {
     let status = tokio::task::spawn_blocking(move || {
         info!("Checking for updates…");
 
@@ -356,7 +359,7 @@ pub enum Message {
     /// The application should check for updates.
     SelfUpdate,
     /// The self-update check completed.
-    SelfUpdateResult(Result<self_update::Status, Arc<anyhow::Error>>),
+    SelfUpdateResult(Result<self_update::VersionStatus, Arc<anyhow::Error>>),
     /// The application should load the latest lists of members and articles
     /// from the Vereinsflieger API.
     LoadFromVF,
