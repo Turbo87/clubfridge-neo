@@ -18,7 +18,7 @@ serde_json = "=1.0.157"
 sqlx = { version = "=0.9.1", features = ["runtime-tokio", "sqlite"] }
 tokio = { version = "=1.54.2", features = ["fs", "time"] }
 tracing = "=0.1.45"
-tracing-appender = "=0.2.5"
+tracing-appender = "=0.2.6"
 tracing-subscriber = "=0.3.24"
 ulid = "=3.0.0"
 vereinsflieger = "=0.8.0"
