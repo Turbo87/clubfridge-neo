@@ -14,7 +14,7 @@ rust_decimal_macros = "=1.40.0"
 secrecy = "=0.10.3"
 self_update = { version = "=1.4.0", default-features = false, features = ["compression-tar-gz", "github", "reqwest", "rustls"] }
 serde = { version = "=1.0.230", features = ["derive"] }
-serde_json = "=1.0.157"
+serde_json = "=1.0.158"
 sqlx = { version = "=0.9.1", features = ["runtime-tokio", "sqlite"] }
 tokio = { version = "=1.55.1", features = ["fs", "time"] }
 tracing = "=0.1.45"
